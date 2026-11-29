@@ -5,11 +5,27 @@ import {TextStyleKit} from '@tiptap/extension-text-style'; {/* to get the collec
 import {TaskList, TaskItem} from '@tiptap/extension-list'; {/* TaskList for ul tag and TaskItem for li tag */}
 import EditorMenu from './EditorMenu';
 
-export default function Editor({description, setDescription}) {
-    console.log('description on editor: ' + description);
+export default function Editor({setDescription, contentArr}) {
+    console.log('description on editor: ' + JSON.stringify(contentArr));
+    let boldC = '';
+    let strikeC = '';
+    contentArr.map(m => {
+        if(m.type === 'bold'){
+            boldC = m.content;
+        }
+        else if(m.type === 'strike') {
+            strikeC = m.content; 
+        }
+    })
+    console.log('bold: ' + boldC);
+    console.log('strike: ' + strikeC);
     const editor = useEditor({
         extensions: [StarterKit, TextStyleKit, TaskList, TaskItem.configure({nested: true})], // define our extension array
-        // content: <p>{description}</p>, // initial content
+        // initial content
+        content: `
+            <p><strong>${boldC}</strong></p>
+            <p><s>${strikeC}</s></p>
+        `,
         onUpdate({editor}) { // to get the content of tiptap editor on the useState hook
             setDescription(editor.getJSON());
         }
