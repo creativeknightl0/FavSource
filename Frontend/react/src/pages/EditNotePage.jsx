@@ -264,7 +264,7 @@ export default function EditNotePage() {
                     <label htmlFor="title">Title:</label>
                     <input type="text" name="title" id="title" className='border pl-1 pr-1' defaultValue={title} onChange={(e) => setTitle(e.target.value)} />
                     <label htmlFor="description">Description:</label>
-                    <Editor setDescription={setDescription} contentArr={contentArr} />
+                    <Editor setDescription={setDescription} contentArr={contentArr} isEditMode={true} />
                     <button className='p-2 bg-black text-white rounded-lg mt-4 cursor-pointer' onClick={handleUpdateFunc}>Edit</button>
                 </form>
                 <button className='p-2 border rounded-lg cursor-pointer mt-2' onClick={handleGoBack}>Go Back</button>

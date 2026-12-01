@@ -6,48 +6,124 @@ import {TextStyleKit} from '@tiptap/extension-text-style'; {/* to get the collec
 import {TaskList, TaskItem} from '@tiptap/extension-list'; {/* TaskList for ul tag and TaskItem for li tag */}
 import EditorMenu from './EditorMenu';
 
-export default function Editor({setDescription, contentArr = []}) {
+export default function Editor({setDescription, contentArr = [], isEditMode = false}) {
     const editor = useEditor({
         extensions: [StarterKit, TextStyleKit, TaskList, TaskItem.configure({nested: true})], // define our extension array
         content: '', // initial content
         onUpdate({editor}) { // to get the content of tiptap editor on the useState hook
-            setDescription(editor.getJSON());
+            if(isEditMode === true) {
+                setDescription(editor.getJSON().content);
+            }
+            else {
+                setDescription(editor.getJSON());
+            }
         }
     });
 
     useEffect(() => {
         const loadAndSetContentFunc = () => {
             console.log('contentArr on editor: ' + JSON.stringify(contentArr));
-            let boldC = '';
-            let strikeC = '';
+            let paragraph = '';
+            let blockquote = '';
+            let codeBlock = ''; 
+            let h1 = ''; 
+            let h2 = ''; 
+            let h3 = ''; 
+            let h4 = ''; 
+            let h5 = ''; 
+            let h6 = '';
+            let bold = '';
+            let italic = '';
+            let strike = '';
+            let code = '';
+            let bulletList = '';
+            let orderedList = [];
+            let taskList = [];
+            let horizontalRule = false;
+            let hardBreak = false;
+            let editorContent = [];
             if(contentArr.length > 0) {
                 contentArr.map(m => {
-                    if(m.type === 'bold'){
-                        boldC = m.content;
+                    if(m.type === 'paragraph') {
+                        paragraph = m.content;
+                        editorContent.push(`<p>${paragraph}</p>`);
+                    }
+                    else if(m.type === 'blockquote') {
+                        blockquote = m.content;
+                        editorContent.push(`<blockquote>${blockquote}</blockquote>`);
+                    }
+                    else if(m.type === 'codeBlock') {
+                        codeBlock = m.content;
+                        editorContent.push(`<pre><code>${codeBlock}</code></pre>`);
+                    }
+                    else if(m.type === 'h1') {
+                        h1 = m.content;
+                        editorContent.push(`<h1>${h1}</h1>`);
+                    }
+                    else if(m.type === 'h2') {
+                        h2 = m.content;
+                        editorContent.push(`<h2>${h2}</h2>`);
+                    }
+                    else if(m.type === 'h3') {
+                        h3 = m.content;
+                        editorContent.push(`<h3>${h3}</h3>`);
+                    }
+                    else if(m.type === 'h4') {
+                        h4 = m.content;
+                        editorContent.push(`<h4>${h4}</h4>`);
+                    }
+                    else if(m.type === 'h5') {
+                        h5 = m.content;
+                        editorContent.push(`<h5>${h5}</h5>`);
+                    }
+                    else if(m.type === 'h6') {
+                        h6 = m.content;
+                        editorContent.push(`<h6>${h6}</h6>`);
+                    }
+                    else if(m.type === 'bold'){
+                        bold = m.content;
+                        editorContent.push(`<p><strong>${bold}</strong></p>`);
+                    }
+                    else if(m.type === 'italic') {
+                        italic = m.content;
+                        editorContent.push(`<p><em>${italic}</em></p>`);
                     }
                     else if(m.type === 'strike') {
-                        strikeC = m.content; 
+                        strike = m.content; 
+                        editorContent.push(`<p><s>${strike}</s></p>`);
+                    }
+                    else if(m.type === 'code') {
+                        code = m.content;
+                        editorContent.push(`<code>${code}</code>`);
+                    }
+                    else if(m.type === 'horizontalRule') {
+                        horizontalRule = true;
+                        editorContent.push(`<hr />`);
+                    }
+                    else if(m.type === 'hardBreak') {
+                        hardBreak = true;
+                        editorContent.push(`<br />`);
+                    }
+                    else if(m.type === 'bulletList') {
+                        
+                        editorContent.push(`<ul>
+                                
+                            </ul>
+                        `);
                     }
                 })
             }
-            console.log('bold: ' + boldC);
-            console.log('strike: ' + strikeC);
-            console.log('contentArr.length: ' + contentArr.length);
-        
-            const contentForEdit = contentArr.length > 0 && `
-                <p><strong>${boldC}</strong></p>
-                <p><s>${strikeC}</s></p>
-            `;
-        
-            console.log('contentForEdit: ' + contentForEdit);
+
+            const contentForEdit = contentArr.length > 0 && (
+                editorContent.join('')
+            )
 
             editor.commands.setContent(contentForEdit);
         }
 
         loadAndSetContentFunc();
-        console.log('called');
     }, [contentArr.length > 0]);
-
+    
     return (
         <div className='border p-4 flex flex-col gap-4'>
             <EditorMenu editor={editor} />
