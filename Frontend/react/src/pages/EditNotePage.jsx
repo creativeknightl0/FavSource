@@ -210,23 +210,23 @@ export default function EditNotePage() {
                     contentArr.push({type: 'orderedList', content: orderedList});
                 }
             }
-            else if(mp.type === 'taskList') {
-                if(mp.content) {
-                    {mp.content.map(m => {
-                        if(m.content) {
-                            {m.content.map(c => {
-                                if(c.content) {
-                                    {c.content.map(t => {
-                                        console.log('t.text for taskList: ' + t.text);
-                                        taskList.push(t.text);
-                                    })}
-                                }
-                            })}
-                        }
-                    })}
-                    contentArr.push({type: 'taskList', content: taskList});
-                }
-            }
+            // else if(mp.type === 'taskList') {
+            //     if(mp.content) {
+            //         {mp.content.map(m => {
+            //             if(m.content) {
+            //                 {m.content.map(c => {
+            //                     if(c.content) {
+            //                         {c.content.map(t => {
+            //                             console.log('t.text for taskList: ' + t.text);
+            //                             taskList.push(t.text);
+            //                         })}
+            //                     }
+            //                 })}
+            //             }
+            //         })}
+            //         contentArr.push({type: 'taskList', content: taskList});
+            //     }
+            // }
             else if(mp.type === 'horizontalRule') {
                 console.log('horizontalRule bool value: ' + horizontalRule);
                 horizontalRule = true;

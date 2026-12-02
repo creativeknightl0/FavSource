@@ -110,12 +110,12 @@ export default function EditorMenu({editor}) {
             >
                 Ordered list
             </div>
-            <div
+            {/* <div
                 onClick={() => editor.chain().focus().toggleTaskList().run()}
                 className={editorState.isTaskList ? 'is-active bg-purple-300 rounded-lg p-2 cursor-pointer' : 'bg-gray-300 rounded-lg p-2 cursor-pointer'}
             >
                 Task list
-            </div>
+            </div> */}
             <div
                 onClick={() => editor.chain().focus().toggleCodeBlock().run()}
                 className={editorState.isCodeBlock ? 'is-active bg-purple-300 rounded-lg p-2 cursor-pointer' : 'bg-gray-300 rounded-lg p-2 cursor-pointer'}

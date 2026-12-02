@@ -96,6 +96,49 @@ export default function Editor({setDescription, contentArr = [], isEditMode = fa
                         code = m.content;
                         editorContent.push(`<code>${code}</code>`);
                     }
+                    else if(m.type === 'bulletList') {
+                        bulletList = m.content; // for ex:- m.content = ['a', 'b', 'c']
+                        if(bulletList[0]) {
+                            editorContent.push(`<ul>`);
+                        }
+                        for(const bl of bulletList) {
+                            editorContent.push(`<li>${bl}</li>`);
+                        }
+                        editorContent.push(`</ul>`);
+                    }
+                    else if(m.type === 'orderedList') {
+                        orderedList = m.content;
+                        if(orderedList[0]) {
+                            editorContent.push(`<ol>`);
+                        }
+                        for(const ord of orderedList) {
+                            editorContent.push(`<li>${ord}</li>`);
+                        }
+                        editorContent.push(`</ol>`);
+                    }
+                    // else if(m.type === 'taskList') {
+                    //     taskList = m.content;
+                    //     // if(taskList[0]) {
+                    //     //     editorContent.push(`<ul>`);
+                    //     // }
+                    //     for(const tsk of taskList) {
+                    //         editorContent.push(`
+                    //             <ul data-type="taskList">
+                    //             <li data-checked="false">
+                    //                 <label contentedittable="false">
+                    //                     <input aria-label="Task item checkbox" type="checkbox" >
+                    //                     <span style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border: 0px;">
+                    //                         'Task item checkbox'
+                    //                     </span>
+                    //                 </label>
+                    //                 <div>
+                    //                     <p>${tsk}</p>
+                    //                 </div>
+                    //             </li>
+                    //             </ul>`
+                    //         );
+                    //     }
+                    // }
                     else if(m.type === 'horizontalRule') {
                         horizontalRule = true;
                         editorContent.push(`<hr />`);
@@ -103,13 +146,6 @@ export default function Editor({setDescription, contentArr = [], isEditMode = fa
                     else if(m.type === 'hardBreak') {
                         hardBreak = true;
                         editorContent.push(`<br />`);
-                    }
-                    else if(m.type === 'bulletList') {
-                        
-                        editorContent.push(`<ul>
-                                
-                            </ul>
-                        `);
                     }
                 })
             }
