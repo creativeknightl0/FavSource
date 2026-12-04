@@ -1,7 +1,7 @@
 import {useState, useEffect} from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 import axios from 'axios';
-import Navbar from './components/Navbar';
+import Navbar from '../../components/Navbar';
 
 export default function ShowSingleNotePage() {
     const [singleNoteTitle, setSingleNoteTitle] = useState('');

@@ -1,8 +1,8 @@
 import {useState} from 'react';
 import {useNavigate} from 'react-router-dom';
-import Navbar from './components/Navbar';
+import Navbar from '../../components/Navbar';
 import axios from 'axios';
-import Editor from './components/Editor';
+import Editor from '../../components/Editor';
 
 export default function CreateNotePage() {
     const [title, setTitle] = useState('');

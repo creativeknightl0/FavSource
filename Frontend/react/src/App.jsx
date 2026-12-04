@@ -1,16 +1,17 @@
 import { Routes, Route } from "react-router-dom";
-import FirstPage from "./pages/FirstPage";
-import FavActressPage from "./pages/FavActressPage";
-import NewActressAdd from "./pages/NewActressAdd";
-import EditExistingActress from "./pages/EditExistingActress";
-import AllActressesPage from "./pages/AllActressesPage";
-import NewActressAddPage from "./pages/NewActressAddPage";
-import ParticularActressPage from "./pages/ParticularActressPage";
-import EditParticularActressPage from "./pages/EditParticularActressPage";
-import AllNotesPage from './pages/AllNotesPage';
-import ShowSingleNotePage from './pages/ShowSingleNotePage';
-import CreateNotePage from './pages/CreateNotePage';
-import EditNotePage from './pages/EditNotePage';
+import FirstPage from "./pages/old-phases/actresses/FirstPage";
+import FavActressPage from "./pages/old-phases/actresses/FavActressPage";
+import NewActressAdd from "./pages/old-phases/actresses/NewActressAdd";
+import EditExistingActress from "./pages/old-phases/actresses/EditExistingActress";
+import AllActressesPage from "./pages/old-phases/actresses/AllActressesPage";
+import NewActressAddPage from "./pages/old-phases/actresses/NewActressAddPage";
+import ParticularActressPage from "./pages/old-phases/actresses/ParticularActressPage";
+import EditParticularActressPage from "./pages/old-phases/actresses/EditParticularActressPage";
+import AllNotesPage from './pages/old-phases/notes/AllNotesPage';
+import ShowSingleNotePage from './pages/old-phases/notes/ShowSingleNotePage';
+import CreateNotePage from './pages/old-phases/notes/CreateNotePage';
+import EditNotePage from './pages/old-phases/notes/EditNotePage';
+import FavSourcePage from './pages/FavSourcePage';
 
 function App() {
 
@@ -33,6 +34,9 @@ function App() {
       <Route path="/notes/:id" element={<ShowSingleNotePage />} />
       <Route path="/notes/new" element={<CreateNotePage />} />
       <Route path="/notes/:id/edit" element={<EditNotePage />} />
+
+      {/* v4 X, instagram, reddit, etc syncing to show the saved posts on our app - phase 3 for the FavSource */}
+      <Route path="/" element={<FavSourcePage />} />
     </Routes>
   )
 }
